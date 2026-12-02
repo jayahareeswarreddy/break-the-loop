@@ -23,6 +23,7 @@ TOTAL_STOP = 6        # 6 attempts in a row without "solved" -> stop (whack-a-mo
 _ERROR_LINE = re.compile(r"(error|exception|fail|panic|fatal|traceback|undefined|cannot|not found)", re.I)
 _FRAME = re.compile(r"^\s*(file \"|at |traceback|\^+$|~+$)", re.I)
 _PATH = re.compile(r"[a-z]:\\[^\s:'\"()]+|(?:\.{0,2}/)?(?:[\w.-]+/)+[\w.-]+", re.I)
+_LOCATION = re.compile(r"\(?(?:[a-z]:)?[\w./\\-]*\.\w+:\d+(?::\d+)?\)?:?", re.I)
 _HEX = re.compile(r"0x[0-9a-f]+", re.I)
 _NUM = re.compile(r"\d+(?:[.:-]\d+)*")
 
@@ -35,6 +36,7 @@ def signature(text: str) -> str:
     chosen = next((ln for ln in reversed(lines) if _ERROR_LINE.search(ln) and not _FRAME.match(ln)),
                   lines[-1])
     s = chosen.lower()
+    s = _LOCATION.sub(" ", s)  # "file.py:12:5" / "(file.py:8)" - where, not what
     s = _PATH.sub("<path>", s)
     s = _HEX.sub("<hex>", s)
     s = _NUM.sub("<n>", s)

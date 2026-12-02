@@ -49,6 +49,11 @@ class SignatureTests(unittest.TestCase):
         b = "RuntimeError: <Obj at 0x55aa01> failed at 2026-12-03T09:00:00"
         self.assertEqual(signature(a), signature(b))
 
+    def test_bare_file_locations_ignored(self):
+        base = 'AssertionError: assert "a" == "b"'
+        self.assertEqual(signature(base), signature(base + "  (test_cart.py:8)"))
+        self.assertEqual(signature("tests/test_cart.py:7: " + base), signature(base))
+
     def test_js_and_go_style_errors(self):
         js = "TypeError: Cannot read properties of undefined (reading 'map')\n    at render (/app/src/List.tsx:12:5)"
         self.assertIn("cannot read properties of undefined", signature(js))
