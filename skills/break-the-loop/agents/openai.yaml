@@ -1,0 +1,4 @@
+interface:
+  display_name: "Break the loop"
+  short_description: "Stop retrying the same failing fix; switch to root-cause debugging"
+  default_prompt: "Use $break-the-loop while fixing this failure."

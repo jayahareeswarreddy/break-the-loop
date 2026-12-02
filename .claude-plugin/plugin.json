@@ -1,0 +1,10 @@
+{
+  "name": "break-the-loop",
+  "description": "Stops coding agents retrying the same failing fix: logs each attempt by error signature and forces root-cause debugging after two misses",
+  "version": "0.1.0",
+  "author": { "name": "jayahareeswarreddy", "url": "https://github.com/jayahareeswarreddy" },
+  "homepage": "https://github.com/jayahareeswarreddy/break-the-loop",
+  "repository": "https://github.com/jayahareeswarreddy/break-the-loop",
+  "license": "MIT",
+  "keywords": ["debugging", "doom-loop", "retry", "root-cause", "agent-skills"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "break-the-loop",
+  "description": "Break coding-agent fix loops",
+  "owner": { "name": "jayahareeswarreddy" },
+  "plugins": [
+    {
+      "name": "break-the-loop",
+      "source": "./",
+      "description": "Logs fix attempts by error signature and forces root-cause debugging after two misses"
+    }
+  ]
+}
