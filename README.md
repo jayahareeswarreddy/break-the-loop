@@ -26,6 +26,8 @@ claude plugin marketplace add jayahareeswarreddy/break-the-loop
 claude plugin install break-the-loop@break-the-loop
 ```
 
+The plugin also installs **hooks**: after every test or build command, a hook counts repeated failures with the same error signature *by itself*. On the 2nd repeat it adds a warning, and on the 3rd a STOP. Loop detection works even if the agent never logs an attempt.
+
 **Claude Code, Codex, OpenClaw** (installer):
 
 ```bash
