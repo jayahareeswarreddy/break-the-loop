@@ -19,6 +19,12 @@ A test fails. The agent tries a fix, and it still fails. It tries a slightly dif
 
 ## Install
 
+**Any agent** (Claude Code, Codex, Cursor, OpenCode and 75+ more, via [skills.sh](https://skills.sh)):
+
+```bash
+npx skills add jayahareeswarreddy/break-the-loop
+```
+
 **Claude Code** (plugin):
 
 ```bash
