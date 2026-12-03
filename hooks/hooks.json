@@ -6,6 +6,9 @@
     ],
     "PostToolUse": [
       {"matcher": "Bash", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/loop_hook.py\" post 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/hooks/loop_hook.py\" post"}]}
+    ],
+    "PostToolUseFailure": [
+      {"matcher": "Bash", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/loop_hook.py\" post 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/hooks/loop_hook.py\" post"}]}
     ]
   }
 }

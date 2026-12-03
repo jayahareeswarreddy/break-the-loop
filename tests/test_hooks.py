@@ -46,6 +46,29 @@ class LoopHookTests(unittest.TestCase):
         bash(self.d, "pytest -q", "3 passed in 0.1s")
         self.assertEqual(ctx(bash(self.d, "pytest -q", FAIL)), "")
 
+    def test_failed_command_event_is_counted(self):
+        # a non-zero exit reaches the hook as PostToolUseFailure with an `error` string
+        def failed(err, **extra):
+            return call(self.d, "post", dict({"hook_event_name": "PostToolUseFailure", "cwd": str(self.d),
+                                              "tool_name": "Bash", "tool_input": {"command": "npm test"},
+                                              "error": err}, **extra))
+        err = "Exit code 1\nError: Cannot find module 'express'"
+        self.assertEqual(ctx(failed(err)), "")
+        self.assertEqual(ctx(failed(err, is_interrupt=True)), "")
+        r2 = failed(err)
+        self.assertIn("2nd", ctx(r2))
+        self.assertEqual(r2[1]["hookSpecificOutput"]["hookEventName"], "PostToolUseFailure")
+        self.assertIn("STOP", ctx(failed(err)))
+
+    def test_state_dir_kept_out_of_git(self):
+        bash(self.d, "pytest -q", "3 passed in 0.1s")
+        self.assertFalse((self.d / ".attempts").exists())
+        bash(self.d, "pytest -q", FAIL)
+        status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=str(self.d),
+                                capture_output=True, text=True).stdout
+        self.assertTrue((self.d / ".attempts" / "auto.json").exists())
+        self.assertNotIn(".attempts", status)
+
     def test_non_test_commands_ignored(self):
         for _ in range(3):
             r = bash(self.d, "ls missing", "ls: cannot access 'missing': No such file or directory")
